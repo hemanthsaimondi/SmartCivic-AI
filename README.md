@@ -102,6 +102,32 @@ streamlit run app.py
 
 The application will open in your browser using the local Streamlit address displayed in the terminal.
 
+
+## 🏗️ System Architecture
+
+The SmartCivic AI system follows a modular architecture that integrates the Streamlit interface, machine learning model, SQLite database, and complaint management modules.
+
+```mermaid
+flowchart TD
+    A[Citizens and Administrators] --> B[Streamlit Application - app.py]
+    B --> C[Complaint Submission]
+    C --> D[Input Validation]
+    D --> E[AI Category Prediction]
+    D --> F[Priority Prediction]
+    E --> G[SQLite Database]
+    F --> G
+    G --> H[Admin Dashboard]
+    G --> I[Complaint Tracking]
+    H --> J[Status Management]
+    J --> G
+    G --> K[Civic Analytics Dashboard]
+
+    L[train_model.py] --> M[Machine Learning Model]
+    M --> N[complaint_model.pkl]
+    N --> E
+```
+
+
 ## 👨‍💻 Application Modules
 
 - Citizen Complaint Submission
